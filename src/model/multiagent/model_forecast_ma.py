@@ -135,7 +135,8 @@ class ModelForecastMultiAgent(nn.Module):
 
         # pos embed
         x_centers = torch.cat([data["x_centers"], data["lane_centers"]], dim=1)
-        angles = torch.cat([data["x_angles"][:, :, 49], data["lane_angles"]], dim=1)
+        # heading at the current step (last of the 10 history steps); x_angles holds all 50 steps, 49 was the last future step
+        angles = torch.cat([data["x_angles"][:, :, 9], data["lane_angles"]], dim=1)
         x_angles = torch.stack([torch.cos(angles), torch.sin(angles)], dim=-1)
         pos_feat = torch.cat([x_centers, x_angles], dim=-1)
         pos_embed = self.pos_embed(pos_feat)
